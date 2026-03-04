@@ -12,8 +12,10 @@ class CustomWebsiteController(Website):
 
 class SupplierFormController(http.Controller):
 
+    # Route web form menggunakan token rahasia
     @http.route('/supplier/form/<string:token>', type='http', auth="public", website=True)
     def supplier_form(self, token, **kwargs):
+        # Mencari kontak berdasarkan supplier_token
         partner = request.env['res.partner'].sudo().search([('supplier_token', '=', token)], limit=1)
         if not partner:
             return request.render('supplier_registration.supplier_error_template', {})
@@ -85,7 +87,9 @@ class SupplierFormController(http.Controller):
                         bank_vals['tripper_bank_document'] = base64.b64encode(file.read())
                         bank_vals['tripper_bank_document_name'] = file.filename
 
-                existing_bank = request.env['res.partner.bank'].sudo().search([('acc_number', '=', acc_number), ('partner_id', '=', partner.id)], limit=1)
+                # Menggunakan ID Partner untuk mencegah Error Unique Constraint
+                existing_bank = request.env['res.partner.bank'].sudo().search([('partner_id', '=', partner.id)], limit=1)
+                
                 if existing_bank:
                     existing_bank.sudo().write(bank_vals)
                 else:

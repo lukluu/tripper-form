@@ -5,9 +5,10 @@
     'category': 'Website',
     'depends': ['base', 'contacts', 'website', 'calendar'],
     'data': [
+        'data/sequance.xml',
         'views/menu_view.xml',
         'views/website_template.xml',
-        'views/partner_view.xml'
+        'views/partner_view.xml',
     ],
     'installable': True,
     'application': True,

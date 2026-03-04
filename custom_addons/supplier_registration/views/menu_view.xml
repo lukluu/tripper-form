@@ -4,13 +4,15 @@
         <field name="name">Supplier Data</field>
         <field name="res_model">res.partner</field>
         <field name="view_mode">kanban,tree,form</field>
-        <field name="domain">[('supplier_token', '!=', False)]</field>
+        
+        <field name="domain">[('ref', '!=', False)]</field>
+        
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Belum ada data Supplier
             </p>
             <p>
-                Buat kontak baru, lalu simpan agar Token Form Supplier ter-generate otomatis.
+                Buat kontak baru, lalu isi kolom "Supplier Code (Ref)" agar link form web dapat digunakan.
             </p>
         </field>
     </record>

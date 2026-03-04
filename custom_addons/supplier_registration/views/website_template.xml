@@ -61,7 +61,7 @@
 
                                 <div class="alert alert-warning shadow-sm border-0 mb-5 p-4 rounded">
                                     <label class="font-weight-bold mb-2 text-dark"><i class="fa fa-key mr-2"></i>Your Unique Supplier Code</label>
-                                    <input type="text" class="form-control bg-white font-weight-bold text-center text-primary" t-att-value="partner.supplier_token" readonly="readonly" style="font-family: monospace; font-size: 1.3rem; letter-spacing: 2px;"/>
+                                    <input type="text" class="form-control bg-white font-weight-bold text-center text-primary" t-att-value="partner.ref" readonly="readonly" style="font-family: monospace; font-size: 1.3rem; letter-spacing: 2px;"/>
                                     <small class="d-block mt-2 text-dark"><i class="fa fa-info-circle mr-1"></i> Please save this code or bookmark this URL. You can use this exact link to update your information in the future.</small>
                                 </div>
 
