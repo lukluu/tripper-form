@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="supplier_custom_layout" name="Supplier Custom Layout">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <t t-call-assets="web.assets_frontend" t-css="true" t-js="true"/>
+                <title>Tripper Supplier Form</title>
+            </t>
+            <body class="bg-light" style="min-height: 100vh; display: flex; flex-direction: column;">
+                <div id="wrapwrap" style="flex: 1;">
+                    <main>
+                        <t t-raw="0"/> </main>
+                </div>
+            </body>
+        </t>
+    </template>
+
+    <template id="supplier_thanks_template" name="Supplier Thanks">
+        <t t-call="supplier_registration.supplier_custom_layout">
+            <div class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+                <div class="container text-center">
+                    <div class="card shadow-sm border-0 p-5 rounded mx-auto" style="max-width: 600px;">
+                        <i class="fa fa-check-circle text-success mb-3" style="font-size: 5rem;"></i>
+                        <h2 class="font-weight-bold">Terima Kasih!</h2>
+                        <p class="text-muted mt-2">Data Registrasi Supplier Anda telah berhasil dikirim dan akan segera kami proses.</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="supplier_error_template" name="Supplier Error">
+        <t t-call="supplier_registration.supplier_custom_layout">
+            <div class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+                <div class="container text-center">
+                    <div class="card shadow-sm border-0 p-5 rounded mx-auto" style="max-width: 600px;">
+                        <i class="fa fa-exclamation-triangle text-danger mb-3" style="font-size: 5rem;"></i>
+                        <h2 class="font-weight-bold">Akses Ditolak</h2>
+                        <p class="text-muted mt-2 mb-0">Link pendaftaran supplier tidak valid, tidak ditemukan, atau sudah kadaluarsa.</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="supplier_form_template" name="Tripper Supplier Form">
+        <t t-call="supplier_registration.supplier_custom_layout">
+            
+            <div class="py-5">
+                <div class="container">
+                    <div class="card shadow border-0 mx-auto" style="max-width: 900px;">
+                        <div class="card-header bg-primary text-white text-center py-4">
+                            <h3 class="mb-0 font-weight-bold">TRIPPER – NEW SUPPLIER FORM</h3>
+                        </div>
+                        
+                        <div class="card-body p-4 p-md-5 bg-light">
+                            <form action="/supplier/form/submit" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="partner_id" t-att-value="partner.id"/>
+
+                                <div class="alert alert-warning shadow-sm border-0 mb-5 p-4 rounded">
+                                    <label class="font-weight-bold mb-2 text-dark"><i class="fa fa-key mr-2"></i>Your Unique Supplier Code</label>
+                                    <input type="text" class="form-control bg-white font-weight-bold text-center text-primary" t-att-value="partner.supplier_token" readonly="readonly" style="font-family: monospace; font-size: 1.3rem; letter-spacing: 2px;"/>
+                                    <small class="d-block mt-2 text-dark"><i class="fa fa-info-circle mr-1"></i> Please save this code or bookmark this URL. You can use this exact link to update your information in the future.</small>
+                                </div>
+
+                                <h5 class="text-muted border-bottom pb-2 mb-3 font-weight-bold"><i class="fa fa-building mr-2"></i>1. SUPPLIER INFORMATION</h5>
+                                <div class="p-4 bg-white border rounded shadow-sm mb-5">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-bold mb-1">Supplier Name</label>
+                                            <input type="text" class="form-control bg-light" name="name" t-att-value="partner.name" required="required"/>
+                                        </div>
+                                        <div class="col-md-6 mt-3 mt-md-0">
+                                            <label class="font-weight-bold mb-1">Phone Number</label>
+                                            <input type="tel" class="form-control bg-light" name="phone" t-att-value="partner.phone" required="required" oninput="this.value = this.value.replace(/[^0-9+\-\s]/g, '')"/>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-12">
+                                            <label class="font-weight-bold mb-1">Supplier Address</label>
+                                            <textarea class="form-control bg-light" name="street" rows="2" required="required"><t t-esc="partner.street"/></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-12">
+                                            <label class="font-weight-bold mb-1">Internet Address (Website)</label>
+                                            <input type="url" class="form-control bg-light" name="website" t-att-value="partner.website" placeholder="https://www.tripper.com"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="text-muted border-bottom pb-2 mb-3 font-weight-bold"><i class="fa fa-users mr-2"></i>2. CONTACT PERSONS</h5>
+                                
+                                <div class="p-4 bg-white border rounded shadow-sm mb-4">
+                                    <h6 class="font-weight-bold text-primary mb-3">Contact Person 1</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-12">
+                                            <label class="font-weight-bold mb-1">Full Name</label>
+                                            <input type="text" class="form-control bg-light" name="cp1_name" required="required"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-bold mb-1">Email Address</label>
+                                            <input type="email" class="form-control bg-light" name="cp1_email" required="required"/>
+                                        </div>
+                                        <div class="col-md-6 mt-3 mt-md-0">
+                                            <label class="font-weight-bold mb-1">Phone Number</label>
+                                            <input type="tel" class="form-control bg-light" name="cp1_phone" required="required" oninput="this.value = this.value.replace(/[^0-9+\-\s]/g, '')"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 bg-white border rounded shadow-sm mb-4">
+                                    <h6 class="font-weight-bold text-primary mb-3">Contact Person 2</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-12">
+                                            <label class="font-weight-bold mb-1">Full Name</label>
+                                            <input type="text" class="form-control bg-light" name="cp2_name"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-bold mb-1">Email Address</label>
+                                            <input type="email" class="form-control bg-light" name="cp2_email"/>
+                                        </div>
+                                        <div class="col-md-6 mt-3 mt-md-0">
+                                            <label class="font-weight-bold mb-1">Phone Number</label>
+                                            <input type="tel" class="form-control bg-light" name="cp2_phone" oninput="this.value = this.value.replace(/[^0-9+\-\s]/g, '')"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 bg-white border rounded shadow-sm mb-5">
+                                    <h6 class="font-weight-bold text-dark mb-3">Remittance Advice Preference</h6>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label class="font-weight-bold mb-1">Preference</label>
+                                            <select class="form-control bg-light" name="tripper_remittance_pref" id="remittancePref">
+                                                <option value="email">Email</option>
+                                                <option value="fax">Fax</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-8 mt-3 mt-md-0" id="emailInputWrapper">
+                                            <label class="font-weight-bold mb-1">Email Address</label>
+                                            <input type="email" class="form-control bg-light" name="tripper_remittance_email" id="emailInput"/>
+                                        </div>
+                                        <div class="col-md-8 mt-3 mt-md-0" id="faxInputWrapper" style="display: none;">
+                                            <label class="font-weight-bold mb-1">Fax No</label>
+                                            <input type="tel" class="form-control bg-light" name="tripper_remittance_fax" id="faxInput" oninput="this.value = this.value.replace(/[^0-9+\-\s]/g, '')"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="text-muted border-bottom pb-2 mb-3 font-weight-bold"><i class="fa fa-bank mr-2"></i>3. BANK INFORMATION</h5>
+                                <div class="p-4 bg-white border rounded shadow-sm mb-5">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="font-weight-bold mb-1">Account Type</label>
+                                            <select class="form-control bg-light" name="tripper_bank_account_type" id="accountType">
+                                                <option value="checking">Checking</option>
+                                                <option value="saving">Saving</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-8 mt-3 mt-md-0" id="otherAccountWrapper" style="display: none;">
+                                            <label class="font-weight-bold text-danger mb-1">If Other, please describe:</label>
+                                            <input type="text" class="form-control bg-light" name="tripper_bank_account_other" id="otherInput"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-bold mb-1">Bank Name</label>
+                                            <select class="form-control bg-light" name="bank_id" required="required">
+                                                <option value="">-- Select Bank --</option>
+                                                <t t-foreach="banks" t-as="b">
+                                                    <option t-att-value="b.id"><t t-esc="b.name"/></option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mt-3 mt-md-0">
+                                            <label class="font-weight-bold mb-1">SWIFT#</label>
+                                            <input type="text" class="form-control bg-light" name="tripper_swift" oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '')"/>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-bold mb-1">Beneficiary Name</label>
+                                            <input type="text" class="form-control bg-light" name="tripper_beneficiary_name" required="required"/>
+                                        </div>
+                                        <div class="col-md-6 mt-3 mt-md-0">
+                                            <label class="font-weight-bold mb-1">Beneficiary Account #</label>
+                                            <input type="text" class="form-control bg-light" name="tripper_beneficiary_account" required="required" oninput="this.value = this.value.replace(/[^0-9]/g, '')"/>
+                                            <small class="text-muted">Numbers only</small>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 p-3 bg-light border border-dashed rounded">
+                                        <label class="font-weight-bold text-danger mb-1"><i class="fa fa-upload mr-2"></i>Attach Bank Document (REQUIRED)</label>
+                                        <small class="d-block text-muted mb-3">Please attach Copy book bank cover OR Copy bank statement.</small>
+                                        <input type="file" class="form-control-file" name="tripper_bank_document" required="required" accept=".pdf, image/png, image/jpeg, image/jpg"/>
+                                    </div>
+                                </div>
+
+                                <h5 class="text-muted border-bottom pb-2 mb-3 font-weight-bold"><i class="fa fa-pencil-square-o mr-2"></i>4. AUTHORIZATION</h5>
+                                <div class="p-4 bg-white border rounded shadow-sm mb-4">
+                                    <div class="alert alert-info border-0 shadow-sm mb-4">
+                                        <i class="fa fa-info-circle mr-2"></i> By signing below, you agree that the information provided above is true and accurate.
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-bold mb-1">Authorized Name</label>
+                                            <input type="text" class="form-control bg-light" name="tripper_auth_name" required="required"/>
+                                        </div>
+                                        <div class="col-md-6 mt-3 mt-md-0">
+                                            <label class="font-weight-bold mb-1">Date</label>
+                                            <input type="date" class="form-control bg-light" name="tripper_auth_date" required="required"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg w-100 font-weight-bold shadow-sm mt-4" style="padding: 15px; font-size: 1.1rem;">
+                                    <i class="fa fa-paper-plane mr-2"></i> SUBMIT SUPPLIER DATA
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script type="text/javascript">
+                document.addEventListener("DOMContentLoaded", function() {
+                    var remPref = document.getElementById('remittancePref');
+                    var emailWrapper = document.getElementById('emailInputWrapper');
+                    var faxWrapper = document.getElementById('faxInputWrapper');
+                    var emailInput = document.getElementById('emailInput');
+                    var faxInput = document.getElementById('faxInput');
+
+                    function toggleRemittance() {
+                        if (remPref.value === 'email') {
+                            emailWrapper.style.display = 'block';
+                            faxWrapper.style.display = 'none';
+                            emailInput.setAttribute('required', 'required');
+                            faxInput.removeAttribute('required');
+                        } else if (remPref.value === 'fax') {
+                            emailWrapper.style.display = 'none';
+                            faxWrapper.style.display = 'block';
+                            faxInput.setAttribute('required', 'required');
+                            emailInput.removeAttribute('required');
+                        }
+                    }
+                    if (remPref) {
+                        remPref.addEventListener('change', toggleRemittance);
+                        toggleRemittance();
+                    }
+
+                    var accType = document.getElementById('accountType');
+                    var otherWrapper = document.getElementById('otherAccountWrapper');
+                    var otherInput = document.getElementById('otherInput');
+
+                    function toggleAccountType() {
+                        if (accType.value === 'other') {
+                            otherWrapper.style.display = 'block';
+                            otherInput.setAttribute('required', 'required');
+                        } else {
+                            otherWrapper.style.display = 'none';
+                            otherInput.removeAttribute('required');
+                            otherInput.value = ''; 
+                        }
+                    }
+                    if (accType) {
+                        accType.addEventListener('change', toggleAccountType);
+                        toggleAccountType(); 
+                    }
+                });
+            </script>
+        </t>
+    </template>
+</odoo>

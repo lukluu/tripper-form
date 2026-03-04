@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_inherit_supplier" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.supplier</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="supplier_form_page" string="Tripper Supplier Form">
+                    <group string="Web Form Access">
+                        <field name="supplier_token" readonly="1"/>
+                        <field name="supplier_form_url" widget="url" readonly="1"/>
+                    </group>
+                    
+                    <group string="Remittance Advice Preference">
+                        <group>
+                            <field name="tripper_remittance_pref" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="tripper_remittance_email" attrs="{'invisible': [('tripper_remittance_pref', '!=', 'email')]}" readonly="1"/>
+                            <field name="tripper_remittance_fax" attrs="{'invisible': [('tripper_remittance_pref', '!=', 'fax')]}" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Authorization">
+                        <group>
+                            <field name="tripper_auth_name" readonly="1"/>
+                            <field name="tripper_auth_date" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Internal Use">
+                        <group>
+                            <field name="tripper_verified_by"/>
+                            <field name="tripper_verified_date"/>
+                            <field name="tripper_vendor_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_bank_form_inherit_tripper" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.inherit.tripper</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='bank_id']" position="replace">
+                <field name="bank_id" required="1" options="{'no_create': True}"/> 
+            </xpath>
+
+            <xpath expr="//field[@name='currency_id']" position="after">
+                
+                <field name="tripper_bank_account_type"/>
+                <field name="tripper_bank_account_other" attrs="{'invisible': [('tripper_bank_account_type', '!=', 'other')]}"/>
+                <field name="tripper_swift"/>
+                
+                <field name="tripper_bank_document_name" invisible="1"/>
+                
+                <label for="tripper_bank_document" string="Bank Document"/>
+                <div class="o_row">
+                    <field name="tripper_bank_document" filename="tripper_bank_document_name" widget="binary"/>
+                    
+                    <button name="action_view_document" type="object" string="Lihat File" icon="fa-eye" class="oe_highlight" attrs="{'invisible': [('tripper_bank_document', '=', False)]}"/>
+                </div>
+
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
