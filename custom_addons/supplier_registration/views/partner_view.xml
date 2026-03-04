@@ -41,6 +41,20 @@
         </field>
     </record>
 
+    <record id="view_partner_form_inherit_bank_tree_tripper" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.bank.tree.tripper</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bank_ids']/tree/field[@name='acc_number']" position="after">
+                <field name="tripper_bank_account_type"/>
+                <field name="tripper_swift"/>
+                <field name="tripper_bank_document_name" invisible="1"/>
+                <field name="tripper_bank_document" filename="tripper_bank_document_name" widget="binary"/>
+            </xpath>
+        </field>
+    </record>
+
     <record id="view_partner_bank_form_inherit_tripper" model="ir.ui.view">
         <field name="name">res.partner.bank.form.inherit.tripper</field>
         <field name="model">res.partner.bank</field>
